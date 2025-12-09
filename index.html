@@ -1,11 +1,10 @@
-صمم لي لوجو لموقع فكرته emped_video_launcher
-وهذا كوده عشان تفهم تصميمه وطريقته 
 <!DOCTYPE html>
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>معاينة كود التضمين</title>
+  <link rel="icon" type="image/png" href="./logo.svg">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;600&display=swap');
     :root {
@@ -72,6 +71,25 @@
       margin: 0 0 6px;
       font-size: 26px;
       letter-spacing: -0.03em;
+    }
+    .heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+
+      object-fit: cover;
+
+    }
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
     p.lead {
       margin: 0;
@@ -213,6 +231,10 @@
         font-size: 22px;
         line-height: 1.25;
       }
+      .logo {
+        width: 46px;
+        height: 46px;
+      }
       textarea {
         min-height: 140px;
       }
@@ -230,8 +252,13 @@
     <div class="card">
       <div class="content">
         <div>
-          <h1>اعرض أي كود تضمين فورًا</h1>
-          <p class="lead">الصق كود الـ iframe أو حتى رابط الفيديو مباشرة، وسنجهز لك المعاينة في نفس اللحظة — يدعم يوتيوب، فيميو، ديلي موشن وأي منصة أخرى.</p>
+          <div class="heading">
+            <img class="logo" src="./logo.svg" alt="Logo">
+            <div class="title-block">
+              <h1>اعرض أي كود تضمين فورًا</h1>
+              <p class="lead">الصق كود الـ iframe أو حتى رابط الفيديو مباشرة، وسنجهز لك المعاينة في نفس اللحظة — يدعم يوتيوب، فيميو، ديلي موشن وأي منصة أخرى.</p>
+            </div>
+          </div>
           <div class="meta">
             <span class="badge">يقبل كل المواقع</span>
             <span class="badge">معاينة مباشرة</span>
