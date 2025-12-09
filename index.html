@@ -1,0 +1,336 @@
+صمم لي لوجو لموقع فكرته emped_video_launcher
+وهذا كوده عشان تفهم تصميمه وطريقته 
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معاينة كود التضمين</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;600&display=swap');
+    :root {
+      --bg: radial-gradient(circle at 20% 20%, #1b6be0 0, #0c1324 35%), radial-gradient(circle at 80% 0%, #ff9f40 0, #0c1324 25%), #0b1020;
+      --card: rgba(15, 20, 40, 0.82);
+      --stroke: rgba(255, 255, 255, 0.08);
+      --text: #e8ecf5;
+      --muted: #9fb2d4;
+      --accent: #6cf0c2;
+      --accent-2: #7db7ff;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 18px 40px;
+      background: var(--bg);
+      font-family: 'Space Grotesk', 'Cairo', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+    }
+    .shell {
+      width: min(1100px, 100%);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 26px 26px 28px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before, .card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.6;
+      z-index: 0;
+    }
+    .card::before {
+      width: 180px; height: 180px;
+      background: #2c7df3;
+      top: -60px; left: -40px;
+    }
+    .card::after {
+      width: 220px; height: 220px;
+      background: #9fffc7;
+      bottom: -120px; right: -80px;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.03em;
+    }
+    p.lead {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    label {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    textarea {
+      width: 100%;
+      min-height: 160px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 14px 14px 16px;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      resize: vertical;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: rgba(108, 240, 194, 0.9);
+      box-shadow: 0 0 0 3px rgba(108, 240, 194, 0.16);
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      color: #0b1020;
+      background: linear-gradient(120deg, #6cf0c2, #7db7ff);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    button.secondary {
+      background: transparent;
+      border-color: var(--stroke);
+      color: var(--text);
+      box-shadow: none;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    .status {
+      font-size: 14px;
+      color: var(--muted);
+      min-height: 20px;
+    }
+    .status.success { color: #92ffce; }
+    .status.error { color: #ffb3b3; }
+    .status.warn { color: #ffd384; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--stroke);
+      cursor: pointer;
+      font-size: 13px;
+      transition: border-color 0.2s ease, transform 0.12s ease;
+    }
+    .chip:hover {
+      border-color: rgba(108, 240, 194, 0.9);
+      transform: translateY(-1px);
+    }
+    .preview {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed var(--stroke);
+      border-radius: 16px;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .embed-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .placeholder {
+      color: var(--muted);
+      text-align: center;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .meta {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .badge {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--stroke);
+      color: var(--text);
+      font-weight: 600;
+    }
+    @media (max-width: 720px) {
+      body {
+        padding: 18px 14px 28px;
+      }
+      .card {
+        padding: 18px 16px 20px;
+        border-radius: 16px;
+      }
+      .content {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      h1 {
+        font-size: 22px;
+        line-height: 1.25;
+      }
+      textarea {
+        min-height: 140px;
+      }
+      .preview {
+        min-height: 220px;
+      }
+      .chips {
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="card">
+      <div class="content">
+        <div>
+          <h1>اعرض أي كود تضمين فورًا</h1>
+          <p class="lead">الصق كود الـ iframe أو حتى رابط الفيديو مباشرة، وسنجهز لك المعاينة في نفس اللحظة — يدعم يوتيوب، فيميو، ديلي موشن وأي منصة أخرى.</p>
+          <div class="meta">
+            <span class="badge">يقبل كل المواقع</span>
+            <span class="badge">معاينة مباشرة</span>
+          </div>
+        </div>
+        <form id="embed-form">
+          <label for="embed-input">كود التضمين أو رابط الفيديو</label>
+          <textarea id="embed-input" placeholder='مثال: <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe> أو https://www.dailymotion.com/video/x5i79t0'></textarea>
+          <div class="buttons">
+            <button type="submit">عرض التضمين</button>
+            <button type="button" class="secondary" id="clear">تفريغ الحقل</button>
+          </div>
+          <div class="status" id="status"></div>
+          <div class="chips">
+            <div class="chip" data-sample='<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>'>يوتيوب</div>
+            <div class="chip" data-sample='<iframe src="https://player.vimeo.com/video/76979871" allowfullscreen></iframe>'>Vimeo</div>
+            <div class="chip" data-sample='<iframe src="https://geo.dailymotion.com/player.html?video=x5i79t0" allowfullscreen></iframe>'>Dailymotion</div>
+            <div class="chip" data-sample="https://www.twitch.tv/embed/monstercat/chat">رابط مباشر</div>
+          </div>
+        </form>
+        <div class="preview" id="preview">
+          <p class="placeholder">سيظهر التضمين هنا بعد اللصق والضغط على "عرض التضمين".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const form = document.getElementById('embed-form');
+      const input = document.getElementById('embed-input');
+      const preview = document.getElementById('preview');
+      const status = document.getElementById('status');
+      const clearBtn = document.getElementById('clear');
+      const chips = document.querySelectorAll('.chip');
+
+      const setStatus = (message, type = '') => {
+        status.textContent = message;
+        status.className = `status ${type}`;
+      };
+
+      const createIframe = (src, allowAttr) => {
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.loading = 'lazy';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.allow = allowAttr || 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.title = 'Embedded content preview';
+        iframe.className = 'embed-frame';
+        return iframe;
+      };
+
+      const handleEmbed = (raw) => {
+        const value = raw.trim();
+        preview.innerHTML = '';
+
+        if (!value) {
+          setStatus('أدخل كود التضمين أو الرابط لبدء المعاينة.', 'warn');
+          preview.innerHTML = '<p class="placeholder">لا يوجد محتوى بعد. الصق كود التضمين هنا.</p>';
+          return;
+        }
+
+        const parsed = new DOMParser().parseFromString(value, 'text/html');
+        const iframeNode = parsed.querySelector('iframe');
+        let iframe;
+
+        if (iframeNode && iframeNode.getAttribute('src')) {
+          iframe = createIframe(iframeNode.getAttribute('src'), iframeNode.getAttribute('allow'));
+        } else if (/^(https?:\/\/|\/\/)[^\\s]+$/i.test(value)) {
+          iframe = createIframe(value);
+        } else {
+          setStatus('لم يتم التعرف على الإدخال. استخدم كود iframe كامل أو رابط يبدأ بـ https://', 'error');
+          preview.innerHTML = '<p class="placeholder">تعذر إنشاء المعاينة.</p>';
+          return;
+        }
+
+        preview.appendChild(iframe);
+        setStatus('تم التحديث! يمكنك تشغيل الفيديو أو نسخ كودك الآن.', 'success');
+      };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleEmbed(input.value);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        preview.innerHTML = '<p class="placeholder">سيظهر التضمين هنا بعد اللصق والضغط على "عرض التضمين".</p>';
+        setStatus('');
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const sample = chip.getAttribute('data-sample') || '';
+          input.value = sample;
+          handleEmbed(sample);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
